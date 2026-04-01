@@ -1,0 +1,6 @@
+FROM alpine:3.18
+WORKDIR /app
+COPY main.py /app/main.py
+ENV GREETING=Hello
+RUN sh -c 'echo "$GREETING from Docksmith" > /app/message.txt'
+CMD ["sh", "-c", "cat /app/message.txt && python /app/main.py"]
